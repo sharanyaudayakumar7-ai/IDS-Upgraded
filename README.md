@@ -2,6 +2,10 @@
 
 **Intelligent Threat Detection · AI-Powered Analysis · Automated IP Response**
 
+<badge color="success">LIVE APPLICATION</badge>
+
+🚀 **Try it here:** [https://idsupgraded.vercel.app/](https://idsupgraded.vercel.app/)
+
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://idsupgraded.vercel.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
