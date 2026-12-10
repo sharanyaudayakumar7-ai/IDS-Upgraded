@@ -1,73 +1,80 @@
 # Hybrid Real-Time Intrusion Detection System (IDS)
 
-\<p align="center">   \*\*Intelligent Threat Detection · AI-Powered Analysis · Automated IP Response\*\* \</p>
+**Intelligent Threat Detection · AI-Powered Analysis · Automated IP Response**
 
-\<p align="center">   \<a href="[https://idsupgraded.vercel.app/](https://idsupgraded.vercel.app/)">Live Demo\</a> ·   \<a href="[https://github.com/sharanyaudayakumar7-ai/IDS-Upgraded](https://github.com/sharanyaudayakumar7-ai/IDS-Upgraded)">GitHub Repository\</a> \</p>
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://idsupgraded.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
 
-\<p align="center">   ![React]\([https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black))   ![TypeScript]\([https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript\&logoColor=white))   ![Vite]\([https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?logo=vite\&logoColor=white))   ![Firebase]\([https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=black](https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase\&logoColor=black))   ![Gemini]\([https://img.shields.io/badge/AI-Gemini-4285F4?logo=google](https://img.shields.io/badge/AI-Gemini-4285F4?logo=google)) \</p>
+---
 
 ## Overview
 
-Hybrid IDS is a real-time intrusion detection platform designed to monitor network traffic, identify suspicious activity, and provide actionable security insights.
+Hybrid IDS is a web-based intrusion detection platform designed to monitor network activity, identify suspicious traffic, and provide actionable security insights.
 
-It combines rule-based and heuristic threat classification, Firebase real-time data services, and Google Gemini-powered analysis to help identify and respond to potential network threats through a centralized dashboard.
+The system combines hybrid threat detection, Firebase real-time services, and Google Gemini-powered analysis to deliver a centralized security monitoring experience.
 
-**Version 2.0** introduces an upgraded interface and automated IP-blocking workflow for High and Critical severity threats.
+**Version 2.0** introduces a redesigned interface and an automated IP-blocking workflow for qualifying High and Critical severity threats.
 
 ## Key Features
 
-- **Real-Time Traffic Monitoring** – Visualize network activity, traffic patterns, and security events through a live dashboard.
-- **Hybrid Threat Detection** – Classify suspicious traffic using configurable detection rules and heuristics.
-- **Automated IP Blocking** – Automatically initiate IP-blocking actions for qualifying High and Critical severity threats.
-- **Manual IP Controls** – Retain the ability to manually block and unblock IP addresses.
-- **AI-Powered Threat Analysis** – Use Google Gemini to generate contextual explanations and mitigation recommendations.
-- **Threat History** – Track detected threats, blocked IP addresses, and remediation activity.
-- **Role-Based Access Control** – Separate permissions for Admin, Analyst, and Viewer roles.
-- **Configurable Detection Settings** – Adjust detection thresholds, automatic blocking, and IP allowlists.
-- **Reports & Analytics** – Review historical traffic records and export reports.
+- **Traffic Monitoring** — Monitor network activity, traffic patterns, and security events through an interactive dashboard.
+- **Hybrid Threat Detection** — Identify and classify suspicious network activity.
+- **Automated IP Blocking** — Automatically initiate blocking workflows for qualifying High and Critical severity threats.
+- **Manual IP Management** — Manually block and unblock IP addresses.
+- **AI-Powered Analysis** — Generate contextual threat explanations and mitigation recommendations using Google Gemini.
+- **Threat History** — Track detected threats and IP-blocking activity.
+- **Role-Based Access** — Provide access according to Admin, Analyst, and Viewer roles.
+- **Configurable Security Settings** — Manage automatic blocking, allowlisted IP addresses, and firewall configuration.
+- **Reports & Analytics** — Review security events and historical information.
 
 ## Automated IP Blocking
 
-Version 2.0 introduces an automated response workflow that reduces the need for manual intervention when serious threats are detected.
+A major improvement in Version 2.0 is the automated response workflow, designed to reduce manual intervention when serious threats are detected.
 
-**How it works:**
+### How It Works
 
-1. The detection engine evaluates incoming traffic.
+1. Network traffic is evaluated by the detection engine.
 2. Suspicious activity is classified and assigned a severity level.
 3. When automatic blocking is enabled, qualifying High and Critical threats trigger the IP-blocking workflow.
 4. Allowlisted IP addresses are excluded from automatic blocking.
-5. Blocking attempts and their status are recorded in Firestore.
-6. Administrators can review blocked IP history and manually unblock addresses.
+5. Blocking attempts and their status are recorded in Firebase Firestore.
+6. Authorized users can review blocked IP history and manually unblock addresses.
 
-**Enforcement modes**
+### Blocking Modes
 
-- **Simulation Mode:** Records blocking actions in the application when no external firewall endpoint is configured.
-- **Firewall Mode:** Sends blocking requests to a configured firewall API and reports successful enforcement only after receiving confirmation.
+| Mode | Description |
+|---|---|
+| Simulation Mode | Records IP-blocking actions within the application without enforcing them on a physical network. |
+| Firewall Mode | Sends blocking requests to a configured firewall API and records successful enforcement only after confirmation. |
 
-> Actual network-level blocking requires a configured and operational firewall integration. Without one, the application records simulated blocking actions.
+> **Note:** Actual network-level IP blocking requires a configured and operational firewall integration. Without an external firewall endpoint, the application operates in Simulation Mode.
 
 ## Threat Detection
 
-The system identifies four major categories of network attacks based on the NSL-KDD dataset and configured detection logic.
+The system supports the identification of the following network attack categories using the NSL-KDD dataset and configured detection logic.
 
-| Attack | Description                                                                          |
-| ------ | ------------------------------------------------------------------------------------ |
-| DoS    | Attempts to exhaust network or system resources.                                     |
-| Probe  | Scanning activity used to discover hosts, ports, or network services.                |
-| R2L    | Attempts to gain unauthorized local access from a remote machine.                    |
-| U2R    | Attempts to escalate privileges from a regular user to root or administrator access. |
+| Attack Category | Description |
+|---|---|
+| DoS | Denial-of-Service attempts that target system or network availability. |
+| Probe | Network scanning and reconnaissance activity. |
+| R2L | Attempts to gain unauthorized local access from a remote machine. |
+| U2R | Attempts to escalate privileges from a normal user account. |
 
-Traffic is classified as Normal or Malicious and assigned an appropriate severity level.
+Detected traffic is classified as **Normal** or **Malicious**, with severity levels used to support security response decisions.
 
 ## AI-Powered Threat Intelligence
 
-Google Gemini integration provides contextual analysis of detected threats.
+Google Gemini integration helps transform technical threat information into understandable security insights.
 
-It helps translate technical traffic information into understandable security insights, including:
+It supports:
 
-- Threat identification and explanation.
-- Suspicious traffic indicators.
-- Potential security impact.
+- Threat explanations and contextual analysis.
+- Identification of suspicious traffic indicators.
+- Potential security impact assessment.
 - Recommended mitigation actions.
 
 ## System Architecture
@@ -76,52 +83,53 @@ It helps translate technical traffic information into understandable security in
        NSL-KDD Dataset / Traffic Simulation
                       |
                       v
-            Hybrid Detection Engine
-                      |
-             Threat Classification
+             Hybrid Detection Engine
                       |
                       v
-                Google Firestore
+              Threat Classification
                       |
-          +-----------+-----------+
-          |                       |
-          v                       v
-    React Dashboard        Automated IP Blocking
-          |                       |
-          v                       v
-    Gemini Analysis       Firewall API (Optional)
-          |
-          v
-    Threat Insights
+                      v
+                Firebase Firestore
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+       React Dashboard    IP Blocking
+             |                 |
+             v                 v
+       Gemini Analysis   Firewall API
+             |
+             v
+       Threat Insights
 ```
-
-Firestore provides real-time data synchronization between the application components.
 
 ## Technology Stack
 
-| Category           | Technologies             |
-| ------------------ | ------------------------ |
-| Frontend           | React, TypeScript        |
-| Build Tool         | Vite                     |
-| Styling            | Tailwind CSS             |
-| Database           | Firebase Firestore       |
-| Authentication     | Firebase Authentication  |
-| Backend            | Firebase Cloud Functions |
-| AI Integration     | Google Gemini            |
-| Data Visualization | Recharts                 |
-| Dataset            | NSL-KDD                  |
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Database | Firebase Firestore |
+| Authentication | Firebase Authentication |
+| Backend Services | Firebase Cloud Functions |
+| AI Integration | Google Gemini |
+| Data Visualization | Recharts |
+| Dataset | NSL-KDD |
 
 ## Role-Based Access
 
-| Capability          | Admin | Analyst | Viewer |
-| ------------------- | :---: | :-----: | :----: |
-| View Dashboard      |   ✓   |    ✓    |    ✓   |
-| Monitor Traffic     |   ✓   |    ✓    |    ✓   |
-| AI Threat Analysis  |   ✓   |    ✓    |    —   |
-| Block / Unblock IPs |   ✓   |    ✓    |    —   |
-| View Reports        |   ✓   |    ✓    |    ✓   |
-| Export Reports      |   ✓   |    ✓    |    —   |
-| Manage Settings     |   ✓   |    —    |    —   |
+The application provides role-based access for different user categories.
+
+| Capability | Admin | Analyst | Viewer |
+|---|:---:|:---:|:---:|
+| Dashboard Access | ✓ | ✓ | ✓ |
+| Traffic Monitoring | ✓ | ✓ | ✓ |
+| Threat Analysis | ✓ | ✓ | — |
+| IP Blocking Controls | ✓ | ✓ | — |
+| Reports | ✓ | ✓ | ✓ |
+| Report Export | ✓ | ✓ | — |
+| Security Settings | ✓ | — | — |
 
 ## Getting Started
 
@@ -129,7 +137,7 @@ Firestore provides real-time data synchronization between the application compon
 
 - Node.js
 - npm
-- A Firebase project
+- Firebase project
 
 ### Installation
 
@@ -137,7 +145,7 @@ Firestore provides real-time data synchronization between the application compon
 # Clone the repository
 git clone https://github.com/sharanyaudayakumar7-ai/IDS-Upgraded.git
 
-# Navigate to the project
+# Navigate to the project directory
 cd IDS-Upgraded
 
 # Install dependencies
@@ -147,17 +155,17 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local development URL displayed in the terminal.
 
 ### Firebase Configuration
 
-To connect your own Firebase project:
+To run the application with your own Firebase project:
 
 1. Configure your Firebase web application settings in `src/firebase.ts`.
 2. Update `.firebaserc` with your Firebase project ID.
 3. Enable the required Firebase Authentication providers.
-4. Add your application's domains under Firebase Authentication → Authorized domains.
-5. Configure Firestore and the required Cloud Functions.
+4. Add the application domain under Authentication → Authorized domains.
+5. Configure the required Firestore services and Cloud Functions.
 
 ### Production Build
 
@@ -165,7 +173,7 @@ To connect your own Firebase project:
 npm run build
 ```
 
-The optimized production build is generated in the `dist` directory.
+The production-ready build is generated in the `dist` directory.
 
 ## Project Structure
 
@@ -194,23 +202,18 @@ IDS-Upgraded/
 │   ├── firebase.ts
 │   └── types.ts
 ├── package.json
+├── package-lock.json
 └── vite.config.ts
 ```
 
 ## Future Enhancements
 
 - Live network packet capture and analysis.
-- Integration with production firewall infrastructure.
+- Production firewall integration.
 - Advanced machine learning-based anomaly detection.
-- Scalable distributed traffic processing.
+- Distributed network traffic processing.
 - Enhanced security analytics and alerting.
-
-## License
-
-This project is licensed under the MIT License, subject to the repository's license file.
 
 ---
 
-\<p align="center">
-&#x20; \*\*Hybrid IDS — Detect. Analyze. Respond.\*\*
-\</p>
+**Hybrid IDS — Detect. Analyze. Respond.**
